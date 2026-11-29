@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "SmartCart Assistant",
+  "version": "1.0.0",
+  "description": "Compare prices, verify discounts, save products, spot fake reviews, stay on budget and find coupons on major shopping sites.",
+  "minimum_chrome_version": "110",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms",
+    "notifications",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.amazon.in/*",
+    "*://*.flipkart.com/*",
+    "*://*.myntra.com/*",
+    "*://*.meesho.com/*",
+    "*://*.snapdeal.com/*"
+  ],
+  "background": {
+    "service_worker": "background.worker.js"
+  },
+  "action": {
+    "default_title": "SmartCart Assistant",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.in/*",
+        "*://*.flipkart.com/*",
+        "*://*.myntra.com/*",
+        "*://*.meesho.com/*",
+        "*://*.snapdeal.com/*"
+      ],
+      "js": [
+        "config/siteRegistry.js",
+        "lib/utils.js",
+        "lib/storage.js",
+        "adapters/base.js",
+        "adapters/amazon.js",
+        "adapters/flipkart.js",
+        "adapters/myntra.js",
+        "adapters/meesho.js",
+        "adapters/snapdeal.js",
+        "lib/detect.js",
+        "lib/adapterManager.js",
+        "lib/ui.js",
+        "features/priceTracker.js",
+        "features/priceCompare.js",
+        "features/wishlist.js",
+        "features/reviewAnalyzer.js",
+        "features/budget.js",
+        "features/coupons.js",
+        "content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
