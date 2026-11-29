@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartCart Assistant – Settings</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+  <style>body{width:auto;max-width:640px;margin:0 auto;padding:16px}h2{margin:22px 0 8px}textarea{width:100%;min-height:80px}</style>
+</head>
+<body>
+  <h1>SmartCart Assistant settings</h1>
+
+  <h2>Saved site selections</h2>
+  <p class="mut">Sites you picked manually when detection failed. Remove one to be asked again.</p>
+  <div id="overrides"></div>
+  <button class="btn danger" id="resetAll">Reset all site selections</button>
+
+  <h2>Category budgets</h2>
+  <p class="mut">One per line: <code>Category = amount</code> (e.g. <code>Electronics = 20000</code>). Monthly total is set in the popup.</p>
+  <textarea id="cats"></textarea>
+  <div class="row" style="margin-top:6px"><button class="btn" id="saveCats">Save category budgets</button><span id="catMsg" class="mut"></span></div>
+
+  <h2>Price checks</h2>
+  <div class="row"><label>Check tracked prices every <input id="hours" type="number" min="1" max="72" style="width:70px"> hours</label><button class="btn" id="saveHours">Save</button></div>
+
+  <h2>Your data</h2>
+  <p class="mut">Everything is stored in chrome.storage.local on this device. Nothing is sent to any server.</p>
+  <div class="row"><button class="btn sec" id="export">Export JSON</button><label class="btn sec">Import JSON<input id="import" type="file" accept="application/json" hidden></label><button class="btn danger" id="wipe">Delete all data</button></div>
+  <p id="dataMsg" class="mut"></p>
+
+  <script src="../config/siteRegistry.js"></script>
+  <script src="../lib/utils.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
