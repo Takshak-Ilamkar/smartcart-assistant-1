@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem
+.DS_Store
+.vscode/
+.idea/
+npm-debug.log*
