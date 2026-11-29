@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "schema": 1,
+    "note": "SAMPLE DATA ONLY. Codes below are placeholders to demonstrate the format, not real coupons. Replace with your own dataset or point background.js (GET_COUPONS) at an API."
+  },
+  "sites": {
+    "amazon": { "mode": "field", "coupons": [
+      { "code": "SAMPLE-AMZ10", "description": "10% off (sample)", "successRate": 0.35, "lastVerified": "2026-11-01" },
+      { "code": "SAMPLE-AMZ-NEW", "description": "New-customer discount (sample)", "successRate": 0.20, "lastVerified": "2026-10-20" } ] },
+    "flipkart": { "mode": "offers-only", "note": "Flipkart applies bank/wallet offers automatically at payment; there is no free-text coupon field in most flows.",
+      "offers": [ { "description": "Bank card instant discount (sample)", "lastVerified": "2026-11-01" }, { "description": "Wallet cashback (sample)", "lastVerified": "2026-10-25" } ] },
+    "myntra": { "mode": "field", "coupons": [ { "code": "SAMPLE-MYN150", "description": "Rs 150 off (sample)", "successRate": 0.40, "lastVerified": "2026-11-02" } ] },
+    "meesho": { "mode": "offers-only", "note": "Meesho shows discounts automatically; no coupon field.", "offers": [ { "description": "First-order discount (sample)", "lastVerified": "2026-10-15" } ] },
+    "snapdeal": { "mode": "field", "coupons": [ { "code": "SAMPLE-SD50", "description": "Rs 50 off (sample)", "successRate": 0.28, "lastVerified": "2026-10-18" } ] }
+  }
+}
