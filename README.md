@@ -4,7 +4,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Tests](https://img.shields.io/badge/tests-npm%20test-lightgrey)
 
-A Chrome extension that helps you shop smarter: **compare prices, check whether a discount is real, save products, spot suspicious reviews, stay on budget and find coupons.** It first identifies which store you're on, then runs every feature through that store's adapter.
+A Chrome/Firefox extension that helps you shop smarter: **compare prices, check whether a discount is real, save products, spot suspicious reviews, stay on budget and find coupons.** It first identifies which store you're on, then runs every feature through that store's adapter.
 
 **Supported stores in India:** Amazon, Flipkart, Myntra, Meesho and Snapdeal.
 Amazon and Flipkart have full adapters; the others are clearly marked templates (see [Known limitations](#known-limitations)).
