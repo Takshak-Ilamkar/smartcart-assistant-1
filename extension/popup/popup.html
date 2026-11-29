@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartCart Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">SmartCart</div>
+    <div id="badge" class="badge" hidden></div>
+  </header>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <section id="selector" class="panel" hidden>
+    <p>We couldn't detect this shopping site. Please select the closest site from the list below.</p>
+    <div id="siteButtons" class="site-buttons"></div>
+  </section>
+
+  <div id="siteTools" class="site-tools" hidden>
+    <button id="changeSite" class="link">Change site</button>
+    <button id="resetSite" class="link" hidden>Reset selection</button>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="deal" class="on">Deal</button>
+    <button data-tab="wishlist">Wishlist</button>
+    <button data-tab="budget">Budget</button>
+    <button data-tab="coupons">Coupons</button>
+  </nav>
+
+  <main>
+    <section id="tab-deal"></section>
+    <section id="tab-wishlist" hidden></section>
+    <section id="tab-budget" hidden></section>
+    <section id="tab-coupons" hidden></section>
+  </main>
+
+  <footer><a href="#" id="openOptions">Settings</a><span class="mut">Data stays on this device</span></footer>
+
+  <script src="../config/siteRegistry.js"></script>
+  <script src="../lib/utils.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="../features/priceTracker.js"></script>
+  <script src="../features/wishlist.js"></script>
+  <script src="../features/budget.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
