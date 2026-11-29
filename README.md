@@ -45,18 +45,15 @@ smartcart-assistant/
 **UI choice:** vanilla JS + CSS (no framework, no build step), and a ~40-line inline SVG chart instead of Chart.js, so there are no remote or bundled third-party scripts and the MV3 CSP is satisfied by default.
 
 ## Install (development)
-1. `git clone <your-repo-url> && cd smartcart-assistant`
-2. Open `chrome://extensions`, enable **Developer mode**.
-3. Click **Load unpacked** and select the `extension/` folder.
-4. Pin the SmartCart icon. After editing code, click the reload icon on the extension card.
-
-Optional: `npm install && npm test` to run the tests; `npm run build` creates `dist/smartcart-assistant-1.0.0.zip` for the Web Store.
+1. Open `chrome://extensions`, enable **Developer mode**.
+2. Click **Load unpacked** and select the `extension/` folder from the main repository.
+3. Pin the SmartCart icon. After editing code, click the reload icon on the extension card.
 
 ## Firefox
 The Firefox build uses the same feature code with a Firefox-specific Manifest V3 background configuration.
 
 **Temporary installation for testing**
-1. Run `npm run build:firefox` from the repository root. This creates the unpacked extension in `dist/firefox/` and leaves the Chrome build untouched.
+1. Run `npm run build:firefox` from the repository root.
 2. In Firefox, open `about:debugging#/runtime/this-firefox`.
 3. Click **Load Temporary Add-on…** and select `dist/firefox/manifest.json`.
 4. The temporary add-on is removed when Firefox closes; rebuild and load it again after changing the source.
@@ -102,13 +99,6 @@ All data stays on your device in `chrome.storage.local`. SmartCart has no server
 - **Review analysis is heuristic.** It only sees reviews rendered on the current page and can mislabel genuine reviews. Treat it as a hint.
 - **Budget** assumes one currency and detects only orders on pages whose total the adapter can read.
 - Manual site selection applies the chosen adapter to an unsupported site; there's no auto-injection there (no broad host permission by design).
-
-## Recommended next steps
-1. Verify and harden Amazon/Flipkart selectors on real pages; promote the remaining templates to full adapters.
-2. Add a small backend for price history (shared across users), real coupon data and AI review analysis; plug it in via `registerProvider` and `GET_COUPONS`.
-3. Use official price/affiliate APIs instead of scraping for comparison.
-4. Add Playwright end-to-end tests against saved page fixtures.
-5. Publish: icons/screenshots, privacy policy URL, single-purpose description, permission justifications, then `npm run build` and upload to the Chrome Web Store.
 
 ## License
 MIT, see [LICENSE](LICENSE).
