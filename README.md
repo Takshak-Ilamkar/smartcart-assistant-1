@@ -58,11 +58,6 @@ The Firefox build uses the same feature code with a Firefox-specific Manifest V3
 3. Click **Load Temporary Add-on…** and select `dist/firefox/manifest.json`.
 4. The temporary add-on is removed when Firefox closes; rebuild and load it again after changing the source.
 
-**Publishing**
-1. Run `npm run build:firefox`.
-2. Package the *contents* of `dist/firefox/` as a ZIP, or use `web-ext build --source-dir dist/firefox`.
-3. Submit the ZIP to [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) for signing and publication. The Firefox manifest includes a stable Gecko ID and declares that SmartCart does not collect data outside the extension. Keep the Gecko ID unchanged after publishing.
-
 ## Testing each feature
 **Automatic detection.** Open an Amazon.in product page (e.g. `amazon.in/dp/<ASIN>`). The popup badge should read `Detected: Amazon · Product page` and no site picker appears. Try a Flipkart product, an Amazon.in cart, then an unrelated page like `example.com` (expect *No shopping activity detected on this page.*).
 
