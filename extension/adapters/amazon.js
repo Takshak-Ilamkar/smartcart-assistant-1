@@ -1,0 +1,38 @@
+/** Amazon adapter (amazon.in / .com / .co.uk / ...). Selectors target the 2024-2026 desktop layout; re-check them if Amazon changes markup. */
+(function () {
+  globalThis.SC.createAdapter({
+    id: 'amazon', name: 'Amazon', idPattern: /(?:dp|gp\/product)\/([A-Z0-9]{10})/i,
+    selectors: {
+      title: ['#productTitle', '#title'],
+      price: ['#corePrice_feature_div .a-price:not(.a-text-price) .a-offscreen', '#corePriceDisplay_desktop_feature_div .a-price:not(.a-text-price) .a-offscreen', '.priceToPay .a-offscreen', '#priceblock_ourprice', '#priceblock_dealprice', '.a-price:not(.a-text-price) .a-offscreen'],
+      originalPrice: ['.basisPrice .a-offscreen', '#corePrice_feature_div .a-price.a-text-price .a-offscreen', '#listPrice', '.a-price.a-text-price .a-offscreen'],
+      image: ['#landingImage', '#imgBlkFront', '#main-image'],
+      brand: ['#bylineInfo', '#brand'],
+      rating: ['#acrPopover .a-icon-alt', '[data-hook="rating-out-of-text"]'],
+      reviewCount: ['#acrCustomerReviewText', '[data-hook="total-review-count"]'],
+      reviewItem: ['[data-hook="review"]'],
+      reviewText: ['[data-hook="review-body"]'],
+      reviewTitle: ['[data-hook="review-title"]'],
+      reviewRating: ['[data-hook="review-star-rating"] .a-icon-alt', '[data-hook="cmps-review-star-rating"] .a-icon-alt'],
+      reviewDate: ['[data-hook="review-date"]'],
+      reviewAuthor: ['.a-profile-name'],
+      reviewVerified: ['[data-hook="avp-badge"]'],
+      addToCart: ['#add-to-cart-button', '#buy-now-button'],
+      wishlistAnchor: ['#addToCart_feature_div', '#desktop_buybox', '#add-to-cart-button'],
+      cartItem: ['.sc-list-item[data-asin]', '.sc-list-item'],
+      cartTitle: ['.sc-product-title', '.a-truncate-full'],
+      cartPrice: ['.sc-product-price', '.sc-price'],
+      cartTotal: ['#sc-subtotal-amount-activecart .sc-price', '#sc-subtotal-amount-buybox .sc-price'],
+      checkoutMarker: ['#checkoutDisplayForm', '#spc-form', '#spc-orders'],
+      orderMarker: ['#widget-purchaseConfirmationStatus', '[data-testid="order-confirmation"]'],
+      orderTotal: ['.grand-total-price', '#subtotals-marketplace-table .grand-total-price', '.order-total .a-color-price', '#orderSummaryPrimaryActionBtn ~ * .a-color-price'],
+      couponInput: ['input[name="ppw-claimCode"]', '#spc-gcpromoinput'],
+      couponApply: ['input[name="ppw-claimCodeApplyPressed"]', '#gcApplyButtonId', '#spc-gcpromoapply'],
+      searchItem: ['[data-component-type="s-search-result"]'],
+      searchTitle: ['h2 span', 'h2'],
+      searchPrice: ['.a-price:not(.a-text-price) .a-offscreen'],
+      searchLink: ['a.a-link-normal.s-no-outline', 'h2 a'],
+    },
+    verifiedRegex: null,
+  });
+})();
